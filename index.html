@@ -1,15 +1,286 @@
-<!-- TODO 1: Create the HTML Boilerplate -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daniel & Elvira — Wedding Invitation — 26.06.2026</title>
+  <meta name="description" content="You're invited to celebrate Daniel & Elvira's wedding on 26.06.2026. Save the date!" />
+  <meta name="theme-color" content="#0e0a0a" />
 
-<!-- TODO 2: Add Your previous projects' HTML into the public folder -->
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
 
-<!-- TODO 3: Take screenshots of your project previews and add the images to the images folder -->
+  <style>
+    :root {
+      --text: #ffffff;
+      --muted: #e9e4df;
+      --accent: #d4a373; /* warm gold */
+      --overlay: rgba(10, 7, 6, 0.45);
+      --card: rgba(20, 16, 15, 0.35);
+      --stroke: rgba(255, 255, 255, 0.25);
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
 
-<!-- TODO 4: Add titles/subtitles etc. -->
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Apple Color Emoji, Segoe UI Emoji, sans-serif;
+      line-height: 1.6;
+      background: #0e0a0a;
+      overflow-x: hidden;
+    }
 
-<!-- TODO 5: Add a link to the project pages -->
+    /* Background slideshow */
+    .slideshow { position: fixed; inset: 0; z-index: -2; }
+    .slide {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+      filter: saturate(1.05) contrast(1.05) brightness(0.9);
+      opacity: 0;
+      transform: scale(1);
+      animation: slideshow 28s infinite;
+    }
+    .slide:nth-child(1) { animation-delay: 0s; }
+    .slide:nth-child(2) { animation-delay: 7s; }
+    .slide:nth-child(3) { animation-delay: 14s; }
+    .slide:nth-child(4) { animation-delay: 21s; }
 
-<!-- TODO 6: Add images to show the project previews
-HINT for TODO 6: You can use the height attribute set to 200 to make the image smaller:
-https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#attr-height -->
+    @keyframes slideshow {
+      0% { opacity: 0; transform: scale(1); }
+      6% { opacity: 1; }
+      25% { opacity: 1; transform: scale(1.05); }
+      32% { opacity: 0; }
+      100% { opacity: 0; }
+    }
 
-<!-- TODO 7: Add the Contact Me and About Me page links -->
+    /* Reduce motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .slide { animation: none; opacity: 1; }
+      .slide:not(:first-child) { display: none; }
+    }
+
+    /* Soft overlay for readability */
+    .overlay {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(1200px 800px at 70% 10%, rgba(0,0,0,0.25), transparent 60%),
+        linear-gradient(0deg, var(--overlay), var(--overlay));
+      backdrop-filter: blur(1.5px);
+    }
+
+    /* Content */
+    .container {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 5svh 18px 8svh;
+    }
+
+    .card {
+      width: min(960px, 92vw);
+      padding: clamp(20px, 3vw, 40px);
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      box-shadow: 0 12px 40px var(--shadow);
+      backdrop-filter: blur(8px) saturate(1.05);
+      text-align: center;
+    }
+
+    .eyebrow {
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: clamp(12px, 1.9vw, 14px);
+      margin-bottom: 10px;
+    }
+
+    .names {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: clamp(40px, 8vw, 76px);
+      line-height: 1.1;
+      margin: 4px 0 10px;
+    }
+
+    .amp {
+      color: var(--accent);
+      display: inline-block;
+      transform: translateY(-2px);
+      font-weight: 400;
+    }
+
+    .tagline {
+      font-size: clamp(14px, 2.6vw, 18px);
+      color: var(--muted);
+      margin: 8px 0 18px;
+    }
+
+    .date {
+      font-size: clamp(16px, 3vw, 22px);
+      font-weight: 600;
+      color: #fff;
+      margin: 10px 0 4px;
+    }
+
+    .full-date {
+      font-size: clamp(14px, 2.6vw, 16px);
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--stroke), transparent);
+      margin: 18px 0 22px;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(70px, 1fr));
+      gap: clamp(10px, 2.4vw, 16px);
+      justify-items: center;
+      align-items: stretch;
+      margin: 8px auto 8px;
+    }
+
+    .unit {
+      min-width: 90px;
+      width: 100%;
+      padding: clamp(10px, 2.2vw, 14px);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--stroke);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .num {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(30px, 6.5vw, 48px);
+      line-height: 1.05;
+      font-weight: 700;
+    }
+
+    .label {
+      display: block;
+      margin-top: 6px;
+      font-size: clamp(11px, 2.4vw, 13px);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: clamp(12px, 2.5vw, 14px);
+      color: var(--muted);
+    }
+
+    /* Small screens */
+    @media (max-width: 520px) {
+      .countdown { grid-template-columns: repeat(2, minmax(90px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background slideshow (remote wedding photos) -->
+  <div class="slideshow" aria-hidden="true">
+    <div class="slide" style="background-image:url('https://source.unsplash.com/1600x900/?wedding,couple');"></div>
+    <div class="slide" style="background-image:url('https://source.unsplash.com/1600x900/?wedding,bride');"></div>
+    <div class="slide" style="background-image:url('https://source.unsplash.com/1600x900/?wedding,flowers');"></div>
+    <div class="slide" style="background-image:url('https://source.unsplash.com/1600x900/?wedding,rings');"></div>
+  </div>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <main class="container">
+    <section class="card" role="region" aria-labelledby="title">
+      <div class="eyebrow">Save the Date</div>
+      <h1 id="title" class="names">Daniel <span class="amp">&amp;</span> Elvira</h1>
+      <p class="tagline">We are tying the knot — and you’re invited</p>
+
+      <div class="date">26.06.2026</div>
+      <div id="fullDate" class="full-date">Friday, 26 June 2026</div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div id="countdown" class="countdown" aria-live="polite" aria-label="Countdown to the wedding">
+        <div class="unit"><span id="days" class="num">0</span><span class="label">Days</span></div>
+        <div class="unit"><span id="hours" class="num">0</span><span class="label">Hours</span></div>
+        <div class="unit"><span id="minutes" class="num">0</span><span class="label">Minutes</span></div>
+        <div class="unit"><span id="seconds" class="num">0</span><span class="label">Seconds</span></div>
+      </div>
+
+      <p id="dayMessage" class="footer-note" hidden>It’s our wedding day! 💍</p>
+    </section>
+  </main>
+
+  <script>
+    (function() {
+      const target = new Date('2026-06-26T00:00:00'); // Local midnight
+
+      const els = {
+        days: document.getElementById('days'),
+        hours: document.getElementById('hours'),
+        minutes: document.getElementById('minutes'),
+        seconds: document.getElementById('seconds'),
+        fullDate: document.getElementById('fullDate'),
+        dayMessage: document.getElementById('dayMessage')
+      };
+
+      // Replace the full date text with localized formatting
+      try {
+        const formatted = new Intl.DateTimeFormat(undefined, {
+          weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+        }).format(target);
+        els.fullDate.textContent = formatted;
+      } catch (_) {
+        // keep fallback text
+      }
+
+      function clampToZero(n) { return n < 0 ? 0 : n; }
+
+      function updateCountdown() {
+        const now = new Date();
+        let diff = target.getTime() - now.getTime();
+
+        if (diff <= 0) {
+          els.days.textContent = '0';
+          els.hours.textContent = '0';
+          els.minutes.textContent = '0';
+          els.seconds.textContent = '0';
+          els.dayMessage.hidden = false;
+          return;
+        }
+
+        const second = 1000;
+        const minute = 60 * second;
+        const hour = 60 * minute;
+        const day = 24 * hour;
+
+        const days = Math.floor(diff / day); diff -= days * day;
+        const hours = Math.floor(diff / hour); diff -= hours * hour;
+        const minutes = Math.floor(diff / minute); diff -= minutes * minute;
+        const seconds = Math.floor(diff / second);
+
+        els.days.textContent = String(clampToZero(days));
+        els.hours.textContent = String(clampToZero(hours));
+        els.minutes.textContent = String(clampToZero(minutes));
+        els.seconds.textContent = String(clampToZero(seconds));
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
